@@ -141,7 +141,7 @@ footer { border-top: 1px solid var(--line); padding-top: 18px; font-size: 12px; 
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
         최신 버전 다운로드
       </a>
-      <div class="meta">v1.10 · 10.4 MB · Windows 10/11 64bit · 설치 불필요<br>
+      <div class="meta">v1.11 · 10.4 MB · Windows 10/11 64bit · 설치 불필요<br>
         <a href="https://github.com/SeongTaekLee/bwcdsgen-release/releases">이전 버전과 변경 내역</a></div>
     </div>
   </header>
@@ -161,12 +161,10 @@ footer { border-top: 1px solid var(--line); padding-top: 18px; font-size: 12px; 
     <div class="examples">
       <div class="ex">
         <h3>CDS DDL (0COMP_CODE)</h3>
-<pre>@AbapCatalog.sqlViewName: 'ZR_COMP_CODE_001'
-@AbapCatalog.compiler.compareFilter: true
-@AccessControl.authorizationCheck: #NOT_REQUIRED
+<pre>@AccessControl.authorizationCheck: #NOT_REQUIRED
 @EndUserText.label: '[BI] 회사코드 데이터소스'
 @Analytics.dataExtraction.enabled: true
-define view ZR_BI_COMP_CODE_EXT_001
+define view entity ZR_BI_COMP_CODE_EXT_001
   as select from /bi0/pcomp_code as p
     left outer join /bi0/tcomp_code as t0
       on  t0.comp_code = p.comp_code
@@ -223,10 +221,9 @@ where p.objvers = 'A'</pre>
       <table>
         <tbody>
           <tr><td>CDS View 이름</td><td><span class="k">ZR_BI_&lt;InfoObject&gt;_EXT_001</span> (30자)</td></tr>
-          <tr><td>sqlViewName</td><td><span class="k">ZR_&lt;InfoObject&gt;_001</span> (16자, 넘치면 잘리고 경고)</td></tr>
           <tr><td>내역 (label)</td><td><span class="k">[BI] &lt;InfoObject 내역&gt; 데이터소스</span></td></tr>
           <tr><td>필드 내역 · cast</td><td>필드마다 <span class="k">@EndUserText.label</span>(텍스트 필드는 <span class="k">플랜트 내역</span> 형태)과 <span class="k">cast(… as abap.char(n))</span>. 체크박스로 끌 수 있음</td></tr>
-          <tr><td>CDS 형식</td><td>ddic (<span class="k">define view</span> + sqlViewName). entity로 변경 가능</td></tr>
+          <tr><td>CDS 형식</td><td>view entity (<span class="k">define view entity</span>, ABAP 7.55 이상). ddic(<span class="k">define view</span> + sqlViewName <span class="k">ZR_&lt;InfoObject&gt;_001</span>)으로 변경 가능</td></tr>
           <tr><td>델타(CDC)</td><td>없음, 전체 적재. 대용량 마스터만 mapping / auto 선택</td></tr>
           <tr><td>스키마 · 언어</td><td><span class="k">SAPHANADB</span> · 한국어(<span class="k">3</span>)</td></tr>
         </tbody>
@@ -237,13 +234,14 @@ where p.objvers = 'A'</pre>
 
   <div class="note" role="note">
     <p><b>처음 실행 시 경고가 뜰 수 있습니다.</b> 코드 서명이 없는 exe라 Windows SmartScreen에서 “추가 정보 → 실행”을 눌러야 합니다. 사내 보안 프로그램이 막으면 아래 SHA-256 값으로 예외 등록을 요청하세요.</p>
-    <p class="hash">v1.10 SHA-256 · 203751227E73FD7DBF901A082CD3CF6D6F482D13C8CAF53DF3E67D4C60041E70</p>
+    <p class="hash">v1.11 SHA-256 · C12A885043160C76DA3671AF46537FD8AE1AB6CBD3606F0AF177D3ECEBA4487F</p>
     <p>메타 SQL은 버전에 따라 가져오는 항목이 다릅니다. 프로그램을 업데이트했다면 메타 SQL을 새로 만들어 실행하세요.</p>
   </div>
 
   <section aria-labelledby="log-title">
     <h2 id="log-title">버전 기록</h2>
     <ul class="log">
+      <li><b>v1.11</b><span>기본 CDS 형식을 view entity로 (ddic은 선택 가능)</span></li>
       <li><b>v1.10</b><span>텍스트 필드 내역을 “플랜트 내역” 형태로 (PLANT_TXTMD → 플랜트 내역)</span></li>
       <li><b>v1.9</b><span>CDS 필드마다 cast와 내역(@EndUserText.label) 추가</span></li>
       <li><b>v1.8</b><span>HANA 직접 접속 + ⚡ 바로 생성, 엑셀 목록 붙여넣기, 수백 개 일괄 생성(전체 목록 · 전체 컬럼표), 잘린 붙여넣기 감지</span></li>
